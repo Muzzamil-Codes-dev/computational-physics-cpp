@@ -1,0 +1,40 @@
+{
+    // These tasks make "build / run" work for this project, whose sources live in
+    // sub-folders (Q1-Q4) and #include shared headers (cw2.hpp at the root,
+    // Planet.hpp / System.hpp in Q1). The default single-file compile in VS Code
+    // can't find those headers, which is why running a file looked "blank".
+    //
+    // Press Ctrl+Shift+B (or Terminal > Run Build Task) with a .cpp open.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C++: build & run active file (cw2)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/build_and_run.ps1",
+                "-File", "${file}"
+            ],
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"],
+            "detail": "Compiles the open .cpp with the right include paths (and links rk4.cpp for Q4), then runs it."
+        },
+        {
+            "label": "C++: build ALL programs",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/build_all.ps1"
+            ],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"],
+            "detail": "Builds every runnable program (Q2-Q4) into the build\\ folder."
+        }
+    ]
+}

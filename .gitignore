@@ -1,0 +1,20 @@
+# Compiled binaries / build output
+build/
+*.exe
+*.o
+*.obj
+*.out
+
+# Generated data files (produced when the programs run)
+*.dat
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+
+# Keep the shared VS Code config, ignore the rest
+.vscode/*
+!.vscode/tasks.json
+!.vscode/c_cpp_properties.json
+!.vscode/launch.json
